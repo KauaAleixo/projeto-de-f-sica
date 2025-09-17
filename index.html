@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Circuitos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="terminal-window">
+        <header class="terminal-header">
+            <div class="header-buttons">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="header-title">
+                C:\Users\Friend> Analisador_de_Circuitos.exe
+            </div>
+        </header>
+
+        <section class="terminal-body">
+            <p>> Digite os parâmetros do circuito para iniciar a análise.</p>
+            
+            <fieldset class="control-panel">
+                <legend>> FONTE DE ENERGIA</legend>
+                <div class="form-group">
+                    <label for="generatorCount">Nº de Geradores (série):</label>
+                    <input type="number" id="generatorCount" min="1" value="1">
+                </div>
+                <div id="generator-inputs-container" class="form-group stacked">
+                    </div>
+            </fieldset>
+
+            <fieldset class="control-panel">
+                <legend>> TOPOLOGIA DO CIRCUITO</legend>
+                <div class="form-group radio-selector">
+                    <label><input type="radio" name="circuitType" value="series" checked> Série</label>
+                    <label><input type="radio" name="circuitType" value="paralelo"> Paralelo</label>
+                    <label><input type="radio" name="circuitType" value="mixed"> Misto</label>
+                </div>
+            </fieldset>
+
+            <div id="standard-circuit-config">
+                <fieldset class="control-panel">
+                    <legend>> RESISTORES</legend>
+                    <div class="form-group">
+                        <label for="resistorCount">Quantidade de Resistores:</label>
+                        <input type="number" id="resistorCount" min="1" value="2">
+                    </div>
+                    <div id="standard-resistors-container" class="form-group stacked">
+                        </div>
+                </fieldset>
+            </div>
+
+            <div id="combo-circuit-config" class="hidden-section">
+                 <p class="system-message">> MODO MISTO: Defina os resistores em série e em paralelo.</p>
+                <fieldset class="control-panel">
+                    <legend>> BLOCO SÉRIE</legend>
+                    <div class="form-group">
+                        <label for="seriesResistorCount">Nº de Resistores em Série:</label>
+                        <input type="number" id="seriesResistorCount" min="0" value="1">
+                    </div>
+                    <div id="series-resistors-container" class="form-group stacked">
+                        </div>
+                </fieldset>
+                <fieldset class="control-panel">
+                    <legend>> BLOCO PARALELO</legend>
+                    <div class="form-group">
+                        <label for="paraleloResistorCount">Nº de Resistores em Paralelo:</label>
+                        <input type="number" id="paraleloResistorCount" min="1" value="2">
+                    </div>
+                    <div id="paralelo-resistors-container" class="form-group stacked">
+                        </div>
+                </fieldset>
+            </div>
+
+            <button id="execute-btn" class="scanline-effect">> EXECUTAR ANÁLISE</button>
+
+            <div id="output-terminal">
+                </div>
+        </section>
+    </main>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
